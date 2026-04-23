@@ -1,0 +1,40 @@
+@charset "UTF-8";
+
+/*********************************************************************************
+	Note: This is Rtl css.
+**********************************************************************************/
+
+
+html {
+    overflow: hidden;
+    overflow-y: auto;
+}
+
+a.axil-button.btn-large, a.wp-block-file__button.btn-large, button.axil-button.btn-large, button.wp-block-file__button.btn-large {   
+    direction: rtl;
+}
+
+input[type=text], input[type=password], input[type=email], input[type=number], input[type=tel], textarea {
+  text-align: right;
+}
+.axil-service-style--3 .icon img {
+    position: absolute;
+    top: 0;
+    right: -5px;
+}
+
+.main-content{
+      position: relative;
+}
+
+.next.page-numbers i,
+.prev.page-numbers i,
+.slick-arrow i{
+transform: rotate(180deg);
+
+}
+
+.wp-block-quote, blockquote, .wp-block-coblocks-click-to-tweet, .wp-block-pullquote blockquote, .wp-block-quote.is-style-large, .wp-block-quote.is-large, blockquote.has-text-align-right, .wp-block-quote.has-text-align-right {
+   
+    border-left: 0;
+}

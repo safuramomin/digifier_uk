@@ -1,0 +1,292 @@
+/*-----------------------------
+    Menu Bar Styles  
+-------------------------------*/
+.ax-menubar {
+    display: flex;
+    pointer-events: auto;
+    height: 19px;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    -ms-flex-align: center;
+    align-items: center;
+    cursor: pointer;
+    margin-left: 25px;
+    color: $heading-color;
+    div {
+        width: 24px;
+        height: 18px;
+        pointer-events: auto;
+        position: relative;
+        color: $heading-color;
+        display: block;
+        i {
+            -webkit-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            -o-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            top: 50%;
+            left: 0;
+            margin-top: -1px;
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+            position: absolute;
+            &::before,
+            &::after {
+                left: 50%;
+                width: 100%;
+                height: 100%;
+                background: inherit;
+                content: "";
+                -webkit-transition: width 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+                -o-transition: width 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+                transition: width 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+                -webkit-transform: translate(-50%);
+                -ms-transform: translate(-50%);
+                transform: translate(-50%);
+                position: absolute;
+            }
+            &::before {
+                top: -8px;
+            }
+            &::after {
+                top: 8px;
+            }
+        }
+        &:hover {
+            i {
+                &::before ,
+                &::after  {
+                    width: 70%;
+                }
+            }
+        }
+    }
+}
+
+
+
+/*----------------------------
+    Popup MObile Menu  
+------------------------------*/
+
+.popup-mobile-manu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    visibility: hidden;
+    opacity: 0;
+    -webkit-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    -o-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+    z-index: 999999;
+    .inner {
+        background: var(--color-primary);
+        width: 400px;
+        max-width: 80%;
+        height: 100%;
+        text-align: left;
+        -webkit-transition: all .3s;
+        -o-transition: all .3s;
+        transition: all .3s;
+        overflow-y: auto;
+        padding-top: 85px;
+        -webkit-transform: translateX(-100%);
+        -ms-transform: translateX(-100%);
+        transform: translateX(-100%);
+        cursor: default;
+        position: relative;
+    }
+}
+
+
+.popup-mobile-manu-visible {
+    .popup-mobile-manu {
+        visibility: visible;
+        opacity: 1;
+
+        .inner {
+            -webkit-transform: none;
+            -ms-transform: none;
+            transform: none;
+        }
+    }
+}
+
+/*----------------------------
+    Popup MObile Styles  
+------------------------------*/
+.popup-mobile-manu {
+    .inner {
+        // Header 
+        .mobileheader {
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            padding: 15px;
+            -webkit-box-align: center;
+            -webkit-align-items: center;
+            -ms-flex-align: center;
+            align-items: center;
+            background: var(--color-primary);
+            position: absolute;
+            .logo {
+                flex-grow: 1;
+                max-width: 75%;
+                a {
+                    display: block;
+                    img {
+                       max-width: 100%;
+                    }
+                }
+            }
+        }
+
+        .close-menu {
+            cursor: pointer;
+            height: 40px;
+            width: 40px;
+            flex-shrink: 0;
+            position: absolute;
+            top: 16px;
+            right: 15px;
+            z-index: 99;
+
+            &::before ,
+            &::after {
+                top: 19px;
+                left: 8px;
+                content: "";
+                width: 24px;
+                height: 3px;
+                background: #ffffff;
+                -webkit-transform-origin: 50% 50%;
+                -ms-transform-origin: 50% 50%;
+                transform-origin: 50% 50%;
+                -webkit-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+                -o-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+                transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+                position: absolute;
+            }
+            &::before {
+                -webkit-transform: rotate(-45deg);
+                -ms-transform: rotate(-45deg);
+                transform: rotate(-45deg);
+            }
+            &::after {
+                -webkit-transform: rotate(45deg);
+                -ms-transform: rotate(45deg);
+                transform: rotate(45deg);
+            }
+        }
+
+        // Menu item 
+        .menu-item {
+            ul {
+                &.mainmenu-item {
+                    @extend %liststyle;
+                    margin: 20px 60px 20px;
+                    @media #{$sm-layout} {
+                        margin: 20px 30px 20px;
+                    }
+                    li {
+                        font-size: 24px;
+                        line-height: 30px;
+                        color: #fff;
+                        font-weight: 700;
+                        margin: 0;
+                        @media #{$sm-layout} {
+                            font-size: 20px;
+                            line-height: 25px;
+                        }
+                        &.current-menu-item {
+                            > a {
+                                color: var(--extra04-color) !important;
+                            }
+                        }
+                        a {
+                            padding-top: 12px;
+                            padding-bottom: 12px;
+                            display: inline-block;
+                            position: relative;
+                            text-transform: capitalize;
+                            text-decoration: none;
+                            color: #ffffff;
+                            padding-right: 22px;
+                        }
+                        &.has-children {
+                            > a {
+                                color: #fff;
+                                position: relative;
+                                
+                                
+                                &:hover {
+                                    color: var(--extra04-color);
+                                    &::after {
+                                        color: var(--extra04-color);
+                                    }
+                                }
+                                &.active {
+                                    color: var(--extra04-color);
+                                }
+
+                                &::after {
+                                    position: absolute;
+                                    content: "";
+                                    right: 0;
+                                    content: "\f107";
+                                    font-family: 'Font Awesome 5 Pro';
+                                    font-weight: 400;
+                                    color: #fff;
+                                    font-size: 16px;
+                                    transition: 0.3s all;
+                                    top: 50%;
+                                    transform: translateY(-50%);
+                                }
+                                &.active {
+                                    &::after {
+                                        content: "\f106";
+                                    }
+                                }
+                                &:hover {
+                                    &::after {
+                                        color: var(--extra04-color);
+                                    }
+                                }
+                            }
+                            ul {
+                                &.submenu {
+                                    display: none;
+                                    padding: 0;
+                                    margin: 0;
+                                    list-style: none;
+                                    margin-top: 0px;
+                                    margin-bottom: 8px;
+                                    padding-left: 10px;
+                                    li {
+                                        a {
+                                            padding-top: 8px;
+                                            padding-bottom: 8px;
+                                            font-size: 15px;
+                                            color: #fff;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+
+    }
+}
+
+
+html body.popup-mobile-manu-visible {
+    overflow: hidden;
+}

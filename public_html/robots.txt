@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+sitemap:https://digifier.co.uk/?sitemap-1.xml
+sitemap:https://digifier.co.uk/?sitemap-2.xml
+sitemap:https://digifier.co.uk/?sitemap-3.xml
+sitemap:https://digifier.co.uk/?sitemap-4.xml
+sitemap:https://digifier.co.uk/?sitemap-5.xml

@@ -1,0 +1,1 @@
+<?php die(); ?>{"X-Powered-By":"PHP\/8.1.17","Content-Type":"text\/xml; charset=UTF-8","X-Robots-Tag":"noindex, follow"}
